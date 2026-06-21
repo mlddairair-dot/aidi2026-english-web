@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIDI2026 室内设计英文场景对话</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AIDI2026 Interior Design Workshop</p>
+        <h1>室内设计工作营英文场景对话</h1>
+        <p class="summary">按场景复习英文表达，点击卡片可显示或隐藏中文翻译。</p>
+      </div>
+      <div class="status-grid" aria-label="学习进度">
+        <div>
+          <span id="totalCount">0</span>
+          <small>全部卡片</small>
+        </div>
+        <div>
+          <span id="visibleCount">0</span>
+          <small>当前结果</small>
+        </div>
+        <div>
+          <span id="masteredCount">0</span>
+          <small>已掌握</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="search-panel" aria-label="搜索与筛选">
+      <label class="search-box" for="searchInput">
+        <span>搜索</span>
+        <input id="searchInput" type="search" placeholder="输入关键词，例如：ramp, 遗址, presentation">
+      </label>
+      <label class="select-box" for="difficultySelect">
+        <span>难度</span>
+        <select id="difficultySelect">
+          <option value="全部">全部</option>
+          <option value="基础">基础</option>
+          <option value="进阶">进阶</option>
+          <option value="挑战">挑战</option>
+        </select>
+      </label>
+      <label class="master-filter">
+        <input id="unmasteredOnly" type="checkbox">
+        只看未掌握
+      </label>
+      <button id="resetButton" class="ghost-button" type="button">清空筛选</button>
+    </section>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="场景分类">
+        <div class="panel-title">场景分类</div>
+        <div id="categoryButtons" class="category-list"></div>
+      </aside>
+
+      <section class="content">
+        <div class="result-bar">
+          <div>
+            <strong id="currentCategory">全部场景</strong>
+            <span id="resultHint">正在加载数据...</span>
+          </div>
+          <button id="toggleAllTranslations" class="ghost-button" type="button">显示全部中文</button>
+        </div>
+
+        <div id="cards" class="card-grid" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <strong>没有匹配结果</strong>
+          <p>换一个关键词，或清空筛选后再试。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="cardTemplate">
+    <article class="phrase-card">
+      <div class="card-head">
+        <div>
+          <p class="card-category"></p>
+          <h2></h2>
+        </div>
+        <button class="master-button" type="button"></button>
+      </div>
+      <p class="scene"></p>
+      <div class="english"></div>
+      <button class="translation-toggle" type="button">显示中文</button>
+      <div class="translation" hidden></div>
+      <div class="keyword-row"></div>
+      <p class="source"></p>
+    </article>
+  </template>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
